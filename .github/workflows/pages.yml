@@ -4,6 +4,8 @@ on:
   push:
     branches:
       - main
+  schedule:
+    - cron: "0 4 * * *"
   workflow_dispatch:
 
 permissions:
@@ -24,6 +26,24 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Checkout installer scripts from bomtree/bomtree-system
+        uses: actions/checkout@v4
+        with:
+          repository: bomtree/bomtree-system
+          ref: main
+          path: _bomtree-system
+          sparse-checkout: |
+            install
+          persist-credentials: false
+      - name: Bundle installer scripts
+        run: |
+          cp _bomtree-system/install/install-daemon.sh site/install.sh
+          cp _bomtree-system/install/install-user.sh site/install-user.sh
+          cp _bomtree-system/install/uninstall.sh site/uninstall.sh
+          for f in site/install.sh site/install-user.sh site/uninstall.sh; do
+            test -s "$f"
+            head -n 1 "$f" | grep -q '^#!'
+          done
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact

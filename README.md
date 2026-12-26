@@ -10,7 +10,7 @@ Static homepage for **Bomtree** (`bomtree.org`), deployed via GitHub Pages.
 
 ```text
 .
-├── .github/workflows/pages.yml   # Deploys ./site to GitHub Pages on push to main
+├── .github/workflows/pages.yml   # Deploys ./site + bomtree-system installers on push/nightly
 ├── site/
 │   ├── .nojekyll                 # Bypass Jekyll processing
 │   ├── favicon.svg               # Minimal Bomtree DAG/checksum mark
@@ -20,6 +20,8 @@ Static homepage for **Bomtree** (`bomtree.org`), deployed via GitHub Pages.
 ├── LICENSE                       # Apache-2.0
 └── README.md
 ```
+
+On every deploy (and nightly at `04:00 UTC`), `.github/workflows/pages.yml` bundles `/install.sh` (`install-daemon.sh`), `/install-user.sh`, and `/uninstall.sh` directly from [`bomtree/bomtree-system`](https://github.com/bomtree/bomtree-system/tree/main/install).
 
 ## Local Preview
 
