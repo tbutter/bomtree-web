@@ -1227,6 +1227,30 @@ p {
   gap: 10px;
 }
 
+.demo-callout {
+  margin-top: 20px;
+  padding: 16px 22px;
+  border: 1px solid var(--accent-line);
+  border-radius: 12px;
+  background: var(--accent-soft);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  font-size: 0.93rem;
+  color: var(--text-primary);
+}
+
+.demo-callout strong {
+  color: var(--text-strong);
+}
+
+.demo-callout .btn {
+  flex: none;
+  white-space: nowrap;
+}
+
 .site-footer {
   border-top: 1px solid var(--border);
   padding: 36px 0 46px;
