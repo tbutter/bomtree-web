@@ -25,9 +25,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Checkout installer scripts from bomtree/bomtree-system
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: bomtree/bomtree-system
           ref: main
@@ -45,11 +45,11 @@ jobs:
             head -n 1 "$f" | grep -q '^#!'
           done
       - name: Setup Pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: ./site
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
