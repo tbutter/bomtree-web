@@ -1,0 +1,8 @@
+_bomtree/
+_bomtree-system/
+site/data/
+site/install.sh
+site/install-user.sh
+site/uninstall.sh
+__pycache__/
+*.pyc

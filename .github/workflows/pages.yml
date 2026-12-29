@@ -22,18 +22,25 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
     steps:
       - name: Checkout
         uses: actions/checkout@v7
-      - name: Checkout installer scripts from bomtree/bomtree-system
+      - name: Checkout bomtree/bomtree-system
         uses: actions/checkout@v7
         with:
           repository: bomtree/bomtree-system
           ref: main
           path: _bomtree-system
-          sparse-checkout: |
-            install
+          persist-credentials: false
+      - name: Checkout bomtree/bomtree
+        uses: actions/checkout@v7
+        with:
+          repository: bomtree/bomtree
+          ref: main
+          path: _bomtree
+          fetch-depth: 1
           persist-credentials: false
       - name: Bundle installer scripts
         run: |
@@ -43,6 +50,27 @@ jobs:
           for f in site/install.sh site/install-user.sh site/uninstall.sh; do
             test -s "$f"
             head -n 1 "$f" | grep -q '^#!'
+          done
+      - name: Setup Go
+        uses: actions/setup-go@v7
+        with:
+          go-version-file: _bomtree-system/go.mod
+          cache: true
+          cache-dependency-path: _bomtree-system/go.sum
+      - name: Build bomtree CLI
+        run: (cd _bomtree-system && CGO_ENABLED=0 go build -trimpath -o "$RUNNER_TEMP/bomtree" ./cmd/bomtree)
+      - name: Generate packages and CVE data
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 scripts/generate_data.py \
+            --bomtree "$RUNNER_TEMP/bomtree" \
+            --repo-dir _bomtree \
+            --out-dir site/data
+          for f in site/data/packages.json site/data/cves.json; do
+            test -s "$f"
+            python3 -m json.tool "$f" >/dev/null
           done
       - name: Setup Pages
         uses: actions/configure-pages@v6
