@@ -25,9 +25,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Checkout installer scripts from bomtree/bomtree-system
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: bomtree/bomtree-system
           ref: main
